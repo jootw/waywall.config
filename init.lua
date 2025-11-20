@@ -222,7 +222,16 @@ config.actions = {
 	end,
 }
 
+last_state = nil
 waywall.listen("state", function()
+    local temp = last_state
+    last_state = waywall.state()
+    if temp.screen == "inworld" then
+        return
+    end
+    if last_state.screen ~= "inworld" then
+        return
+    end
 	if not bot_running() then
 		run_bot()
 		--update_overlay()
